@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Терминальные аватарки</title>
+<meta name="claude:search" content="Концепты терминальных аватарок персонажей игры «Ретранслятор»: четыре стиля — символьный ASCII-портрет, пиксели в четырёх тонах фосфора, однобитный дизеринг как фототелеграф и контур. Каждый стиль показан крупно, в строке диалога и с анимацией приёма изображения по строкам.">
+<link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: техническая карта образцов, как лист из методички по аппаратуре связи.
+IDEA: таблица режимов вывода изображения на пульт станции.
+PICTURE: один и тот же портрет Кедра в четырёх режимах, каждый — живой, на «экране».
+COLOUR and TYPE: фосфорный зелёный на почти чёрном, как в игре; PT Mono.
+LAYOUT: исходник сверху, ниже карточки стилей: крупно, в диалоге, мелко.
+*/
+:root{color-scheme:dark;--bg:#050b07;--card:#0b160e;--line:#1d3324;--ink:#bfe8c2;--dim:#6f9676;--hi:#eaffea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "PT Mono",Consolas,monospace;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px);max-width:1280px;margin:0 auto}
+h1{font-size:clamp(30px,4.5vw,44px);line-height:1.05;margin:0 0 10px;color:var(--hi);font-weight:400}
+h2{font-size:20px;font-weight:400;color:var(--hi);margin:0}
+p{margin:0 0 10px;max-width:72ch}
+.dim{color:var(--dim);font-size:14px}
+.src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center;margin:22px 0 34px}
+.src img{width:100%;border:1px solid var(--line);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);padding:18px;display:grid;gap:14px}
+.screen{position:relative;background:#030805;border:1px solid var(--line);display:flex;justify-content:center;align-items:center;padding:14px;min-height:260px;overflow:hidden}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.28) 2px 3px);box-shadow:inset 0 0 50px rgba(0,0,0,.8)}
+canvas{image-rendering:pixelated;display:block;filter:drop-shadow(0 0 5px rgba(120,255,140,.35))}
+.big{width:232px;height:232px}
+pre.asc{margin:0;font:8px/8.6px "PT Mono",Consolas,monospace;color:#9ff0a6;text-shadow:0 0 4px rgba(120,255,140,.6)}
+.row{display:flex;gap:12px;align-items:flex-start;background:#030805;border:1px solid var(--line);padding:10px 12px}
+.row canvas,.row pre{flex:none}
+.small{width:48px;height:48px}
+.row .who{font-size:13px;color:var(--dim)}
+.row .t{color:var(--ink);font-size:15px}
+.minis{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.minis figure{margin:0;display:grid;gap:4px;justify-items:center}
+.minis figcaption{font-size:13px;color:var(--dim)}
+.pros{font-size:14px;color:var(--dim);margin:0}
+.pros b{color:var(--ink);font-weight:400}
+button{font:inherit;font-size:14px;background:rgba(30,60,38,.35);border:1px solid #2e5a3a;color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#9fe3a4;outline:none}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.tag{color:#ffc46b}
+@media(max-width:700px){.src{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band">
+  <h1>Терминальные аватарки · Кедр</h1>
+  <p>Аватарки получаются из концепт-арта автоматически, скриптом <span class="tag">tools/avatar.py</span>, поэтому все персонажи будут в одном стиле. Ниже четыре режима вывода на выбор. В каждом: крупно (вкладка «Персонажи»), в строке ленты (48 px) и мелко.</p>
+
+  <div class="src">
+    <img src="кедр(концепт).png" alt="Концепт-арт: оператор в гарнитуре со спины перед зелёным экраном">
+    <div>
+      <p><b style="color:var(--hi);font-weight:400">Кадрирование:</b> квадрат вокруг головы и плеч. Затылок тёмный на ярком экране — силуэт читается даже в 16 пикселях.</p>
+      <p class="dim">Кедр без лица, поэтому его аватарка — та же спина в гарнитуре. У остальных кадрируем лицо.</p>
+    </div>
+  </div>
+
+  <div class="grid" id="styles"></div>
+</section>
+
+<script src="../data/avatars/kedr.js"></script>
+<script>
+{
+const A = window.AVATARS.kedr;
+const PAL = ['#030805', '#1c5228', '#4cb25c', '#c2ffc6'];
+const ON = '#a8f5ae', OFF = '#030805';
+const LINE = 'Разрешаю. Скан — и сразу вернуть. Наблюдение продолжается. Кедр.';
+
+function canvasFrom(rows, map, cls) {
+  const h = rows.length, w = rows[0].length, c = document.createElement('canvas');
+  c.width = w; c.height = h; c.className = cls;
+  const x = c.getContext('2d');
+  rows.forEach((r, y) => [...r].forEach((v, i) => { x.fillStyle = map(v); x.fillRect(i, y, 1, 1); }));
+  return c;
+}
+const lv = (rows, cls) => canvasFrom(rows, v => PAL[+v], cls);
+const bits = (rows, cls) => canvasFrom(rows, v => v === '1' ? ON : OFF, cls);
+function asc(rows, size) {
+  const p = document.createElement('pre'); p.className = 'asc'; p.textContent = rows.join('\n');
+  if (size) { p.style.fontSize = size + 'px'; p.style.lineHeight = size + 'px'; p.style.letterSpacing = '0'; }
+  return p;
+}
+/* мелкий ASCII 16×8 из пиксельного варианта */
+const RAMP = ' .:=#';
+const ascSmall = A.px16.filter((_, i) => i % 2 === 0).map(r => [...r].map(v => RAMP[+v + 1] || '#').join(''));
+
+const STYLES = [
+  { name: 'Символы (ASCII)', big: () => asc(A.ascii), small: () => asc(ascSmall, 6), mini: () => asc(ascSmall, 4),
+    pros: '<b>+</b> чистый терминал, легко «зашумить» подменой символов. <b>−</b> в 48 px почти не читается; хорош для вкладки, хуже для ленты.' },
+  { name: 'Пиксели, 4 тона фосфора', big: () => lv(A.px, 'big'), small: () => lv(A.px16, 'small'), mini: () => lv(A.px16, ''),
+    pros: '<b>+</b> лучше всех читается мелко, похоже на экран бортовой ЭВМ. <b>−</b> самый «игровой», меньше атмосферы аппаратуры связи.' },
+  { name: 'Дизеринг, 1 бит (фототелеграф)', big: () => bits(A.dither, 'big'), small: () => bits(A.dither, 'small'), mini: () => bits(A.dither, ''),
+    pros: '<b>+</b> выглядит как переданный по каналу снимок, отлично ложится на механику помех и приёма по строкам. <b>−</b> мелко превращается в зерно.', anim: true },
+  { name: 'Контур', big: () => bits(A.edge, 'big'), small: () => bits(A.edge, 'small'), mini: () => bits(A.edge, ''),
+    pros: '<b>+</b> лёгкий и графичный, как векторный дисплей. <b>−</b> на живописном арте контур рвётся; нужна ручная чистка.' },
+];
+
+const root = document.getElementById('styles');
+STYLES.forEach((s, i) => {
+  const card = document.createElement('article'); card.className = 'card';
+  const h = document.createElement('h2'); h.textContent = (i + 1) + '. ' + s.name; card.appendChild(h);
+  const scr = document.createElement('div'); scr.className = 'screen'; scr.appendChild(s.big()); card.appendChild(scr);
+  const row = document.createElement('div'); row.className = 'row';
+  const t = document.createElement('div');
+  t.innerHTML = '<div class="who">КЕДР → СОКОЛ · 09:34</div>';
+  const tt = document.createElement('div'); tt.className = 't'; tt.textContent = LINE; t.appendChild(tt);
+  row.append(s.small(), t); card.appendChild(row);
+  const minis = document.createElement('div'); minis.className = 'minis';
+  [['48 px', s.small()], ['32 px', s.mini()], ['16 px', s.mini()]].forEach(([cap, el], k) => {
+    if (el.tagName === 'CANVAS') { const px = [48, 32, 16][k]; el.style.width = el.style.height = px + 'px'; }
+    const f = document.createElement('figure'); const c = document.createElement('figcaption'); c.textContent = cap;
+    f.append(el, c); minis.appendChild(f);
+  });
+  card.appendChild(minis);
+  const p = document.createElement('p'); p.className = 'pros'; p.innerHTML = s.pros; card.appendChild(p);
+
+  if (s.anim) {
+    const ctl = document.createElement('div'); ctl.className = 'ctl';
+    const b1 = document.createElement('button'); b1.textContent = 'Приём изображения';
+    const b2 = document.createElement('button'); b2.textContent = 'Приём с помехами (канал Сокола)';
+    ctl.append(b1, b2); card.appendChild(ctl);
+    b1.addEventListener('click', () => receive(scr, false));
+    b2.addEventListener('click', () => receive(scr, true));
+  }
+  root.appendChild(card);
+});
+
+/* построчный приём: строки приходят сверху вниз, с помехами часть строк ломается */
+let busy = false;
+function receive(scr, noisy) {
+  if (busy) return; busy = true;
+  const rows = A.dither, w = rows[0].length, h = rows.length;
+  const c = document.createElement('canvas'); c.width = w; c.height = h; c.className = 'big';
+  scr.replaceChildren(c);
+  const x = c.getContext('2d'); x.fillStyle = OFF; x.fillRect(0, 0, w, h);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let y = 0;
+  const step = () => {
+    for (let k = 0; k < (reduce ? h : 2) && y < h; k++, y++) {
+      const r = rows[y], shift = noisy && Math.random() < .12 ? Math.floor(Math.random() * 14 - 7) : 0;
+      for (let i = 0; i < w; i++) {
+        let v = r[(i - shift + w) % w] === '1';
+        if (noisy && Math.random() < .04) v = Math.random() < .5;
+        x.fillStyle = v ? ON : OFF; x.fillRect(i, y, 1, 1);
+      }
+      if (y + 1 < h) { x.fillStyle = '#e9ffe9'; x.fillRect(0, y + 1, w, 1); }
+    }
+    if (y < h) setTimeout(step, 40); else busy = false;
+  };
+  step();
+}
+}
+</script>
+</body>
+</html>

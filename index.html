@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ретранслятор</title>
+<meta name="claude:search" content="Текстовая научно-фантастическая игра в браузере: игрок — дежурный оператор орбитальной станции наблюдения, через которого идёт связь с тайными наблюдателями на чужой планете. Он восстанавливает сообщения с помехами, принимает решения и ведёт хронику. Выглядит как ламповый зелёный терминал. Прототип первого акта, интерактивная повесть в духе советской фантастики.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<div class="crt">
+  <header class="top">
+    <div class="brand">СТАНЦИЯ «КЕДР» <span class="dim">· орбита Тессеры</span></div>
+    <div class="status">
+      <span id="day" class="dim">сутки 1</span>
+      <span id="clock">06:00</span>
+      <button id="sound" class="mini" title="Звук">ЗВУК: ВКЛ</button>
+    </div>
+  </header>
+
+  <aside class="side">
+    <div class="side-title">КАНАЛЫ</div>
+    <ul id="channels">
+      <li data-ch="tkach"><i></i><b>ТКАЧ</b><small>столица</small></li>
+      <li data-ch="sokol"><i></i><b>СОКОЛ</b><small>Верхний Лог</small></li>
+      <li data-ch="pakhar"><i></i><b>ПАХАРЬ</b><small>Сарна</small></li>
+      <li data-ch="earth"><i></i><b>ЗЕМЛЯ</b><small>задержка 3 ч</small></li>
+      <li data-ch="kupel" hidden><i></i><b>КУПЕЛЬ</b><small>такт 41,3 с</small></li>
+    </ul>
+    <div class="side-title">ФОН КУПЕЛИ</div>
+    <div class="packets">
+      <div>пустых пакетов: <b id="pk-count">127</b></div>
+      <div class="dim">последний: <span id="pk-ago">—</span></div>
+    </div>
+    <div id="pos" class="pos" hidden></div>
+    <div id="dev" class="dev" hidden></div>
+  </aside>
+
+  <main class="main">
+    <nav class="tabs">
+      <button class="tab on" data-tab="feed">ЛЕНТА</button>
+      <button class="tab" data-tab="chron">ХРОНИКА <em id="chron-badge" hidden>•</em></button>
+      <button class="tab" data-tab="arch">АРХИВ <em id="arch-badge" hidden>•</em></button>
+      <button class="tab" data-tab="dos">ДОСЬЕ <em id="dos-badge" hidden>•</em></button>
+      <button class="tab" data-tab="lex" hidden>СЛОВАРЬ <em id="lex-badge" hidden>•</em></button>
+    </nav>
+    <section id="feed" class="pane on" aria-live="polite"></section>
+    <section id="chron" class="pane"><div class="pane-head">Хроника Тессеры · по донесениям наблюдателей</div><ol id="chron-list"></ol></section>
+    <section id="arch" class="pane"><div class="pane-head">Архив станции</div><div id="arch-list"><p class="dim">Пусто.</p></div></section>
+    <section id="dos" class="pane">
+      <div class="pane-head">Досье · изображения передаются по каналу связи</div>
+      <h4 class="dgrp">Станция и Земля</h4><div class="dgrid" id="dos-st"></div>
+      <h4 class="dgrp">Наблюдатели</h4><div class="dgrid" id="dos-obs"></div>
+      <h4 class="dgrp">Тессера · со слов наблюдателей</h4><div class="dgrid" id="dos-tes"></div>
+    </section>
+    <section id="lex" class="pane"><div class="pane-head">Словари · несущая Купели и язык Нисхождения</div><div id="lex-list"><p class="dim">Пусто.</p></div></section>
+    <div id="act" class="act idle"><canvas id="act-ava" class="ava act-ava" width="96" height="96" aria-hidden="true"></canvas><div id="act-in"></div></div>
+  </main>
+
+  <div id="intro" class="overlay">
+    <div class="card">
+      <div class="dim">Прототип</div>
+      <h1>РЕТРАНСЛЯТОР</h1>
+      <p>2190-е годы. Станция наблюдения «Кедр» висит над Тессерой, планетой со средневековой цивилизацией. Вмешиваться в её историю запрещено.</p>
+      <p>Год назад в горах опустился чужой объект. Местные называют это место Купелью.</p>
+      <p>Ты дежурный оператор. Через тебя идёт вся связь наблюдателей с Землёй.</p>
+      <button id="start" class="btn big">ПРИНЯТЬ СМЕНУ</button>
+      <p class="dim keys">Пробел или клик — допечатать текст · 1–5 — выбор варианта · ` — отладка</p>
+    </div>
+  </div>
+  <div id="ending" class="overlay" hidden></div>
+</div>
+<!-- Изображения персонажей: генерируются tools/avatar.py -->
+<script src="data/avatars/kedr.js"></script>
+<script src="data/avatars/vera.js"></script>
+<script src="data/avatars/gorn.js"></script>
+<script src="data/avatars/tkach.js"></script>
+<script src="data/avatars/sokol.js"></script>
+<script src="data/avatars/pakhar.js"></script>
+<script src="data/avatars/goblin.js"></script>
+<script src="data/avatars/olm.js"></script>
+<script src="data/avatars/tira.js"></script>
+<script src="data/avatars/assar.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/story.js"></script>
+<script src="js/goblin.js"></script>
+<script src="js/act2.js"></script>
+<script src="js/act3.js"></script>
+<script src="js/act4.js"></script>
+<script src="js/act5.js"></script>
+<script src="js/act6.js"></script>
+<script src="js/offduty.js"></script>
+</body>
+</html>

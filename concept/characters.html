@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ретранслятор · персонажи</title>
+<meta name="claude:search" content="Лист концепт-артов персонажей научно-фантастической игры «Ретранслятор»: векторные портреты в стиле советской книжной иллюстрации 1960–70-х, описания облика, палитры и промпты для генераторов изображений. Станция наблюдения, тайные наблюдатели и жители средневековой планеты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: рабочая тетрадь художника-постановщика — сдержанно, по делу.
+IDEA: лист «библии персонажей» для советского НФ-диафильма.
+PICTURE: двенадцать портретов в плоской гуаши-аппликации, каждый в цвете своего канала.
+COLOUR and TYPE: фосфорно-зелёная ночь станции как основа, у каждой группы свой тон; PT Sans + PT Mono.
+LAYOUT: три группы — станция, наблюдатели, Тессера; карточки в сетке, на телефоне в столбец.
+*/
+:root{color-scheme:dark;--bg:#07100a;--card:#0d1a11;--line:#1f3626;--ink:#d6ecd6;--dim:#7d9c82;--hi:#f2fff2;--acc:#6fe07a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1320px;margin:0 auto}
+h1{font:400 clamp(34px,5vw,50px)/1.05 "PT Mono",monospace;margin:0 0 12px;color:var(--hi);letter-spacing:2px}
+h2{font:400 24px/1.2 "PT Mono",monospace;margin:42px 0 6px;color:var(--hi)}
+.lead{max-width:70ch;color:var(--ink);margin:0}
+.note{color:var(--dim);font-size:14px;margin:8px 0 0}
+.grp{color:var(--dim);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:auto;aspect-ratio:240/280}
+.txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.name{font:700 20px/1.2 "PT Sans",sans-serif;color:var(--hi);margin:0}
+.role{font:13px "PT Mono",monospace;color:var(--dim);margin:0}
+.txt p{margin:0;font-size:15px}
+.txt b{color:var(--hi);font-weight:700}
+.sw{display:flex;gap:6px;margin-top:2px}
+.sw i{width:28px;height:18px;border:1px solid rgba(255,255,255,.15)}
+details{margin-top:auto;border-top:1px dashed var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--dim);font-size:14px;min-height:32px;display:flex;align-items:center}
+summary:focus-visible{outline:1px dashed var(--acc)}
+.prompt{font:13px/1.5 "PT Mono",monospace;color:var(--ink);background:#08120b;padding:10px;margin:8px 0;overflow-wrap:anywhere}
+.copy{font:14px "PT Sans",sans-serif;background:none;border:1px solid var(--line);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+.copy:hover,.copy:focus-visible{border-color:var(--acc);outline:none}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px;margin-top:22px}
+.rules div{border-left:2px solid var(--line);padding-left:14px}
+.rules b{display:block;color:var(--hi)}
+@media(prefers-reduced-motion:no-preference){.glow{animation:pulse 3.2s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.45}}
+</style>
+</head>
+<body>
+<section class="band">
+  <h1>РЕТРАНСЛЯТОР · ПЕРСОНАЖИ</h1>
+  <p class="lead">Концепты в духе советской книжной иллюстрации 1960–70-х: плоские цвета, крупные силуэты, мало деталей, но каждая говорящая. Фон каждого портрета — цвет канала персонажа в игре.</p>
+  <p class="note">Это векторные эскизы для утверждения облика. Для финальной графики под каждым портретом есть промпт для генератора изображений или ТЗ художнику.</p>
+
+  <div class="rules">
+    <div><b>Зелёный огонёк</b>Спрятанный коммуникатор есть у каждого наблюдателя: застёжка, кулон, пряжка. Единственная «земная» вещь в их облике.</div>
+    <div><b>Молочно-белый</b>Цвет Купели и зёрен. Встречается только там, где есть чужое: в руках Сокола, на груди Ассара, в глазах Тиры.</div>
+    <div><b>Станция холодная, Тессера тёплая</b>Сталь, синий и фосфор наверху; охра, шерсть и кирпич внизу.</div>
+  </div>
+
+  <h2>Станция и Земля</h2>
+  <p class="grp">Те, кто смотрит сверху.</p>
+  <div class="grid" id="g1"></div>
+
+  <h2>Наблюдатели</h2>
+  <p class="grp">Земляне под легендой. Внешне неотличимы от местных, кроме одной вещи.</p>
+  <div class="grid" id="g2"></div>
+
+  <h2>Тессера</h2>
+  <p class="grp">Те, на кого смотрят.</p>
+  <div class="grid" id="g3"></div>
+</section>
+
+<script>
+{
+/* Общие детали */
+const SK = '#e2b48e', SKD = '#bf8a66', LN = '#1b1410';
+const eyes = (y, c = LN) => `<path d="M99 ${y - 2} q7 -5 14 0 M127 ${y - 2} q7 -5 14 0" stroke="${c}" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="106" cy="${y + 1}" r="3" fill="${c}"/><circle cx="134" cy="${y + 1}" r="3" fill="${c}"/>`;
+const comm = (x, y) => `<circle class="glow" cx="${x}" cy="${y}" r="9" fill="#6fe07a" opacity=".35"/><circle cx="${x}" cy="${y}" r="4" fill="#9dffa6"/>`;
+
+const C = [
+/* ---------- Станция ---------- */
+{ g: 'g1', name: 'Кедр', role: 'дежурный оператор · игрок',
+  look: 'Лица нет намеренно: игрок видит только затылок, гарнитуру и отсвет экрана. Силуэт должен читаться за секунду.',
+  key: 'контровой зелёный свет экрана по краю гарнитуры и плеч',
+  sw: ['#0a0f0b', '#2f7a42', '#a8f0b0', '#3a4a40'],
+  prompt: 'Soviet 1970s science fiction book illustration, flat gouache, limited palette. View from behind: a lone radio operator in a dark orbital station, wearing a bulky headset, facing a large green phosphor terminal screen with lines of text. Faceless silhouette, green rim light, deep shadows, quiet and tense mood.',
+  svg: `<rect width="240" height="280" fill="#0b1a10"/>
+  <rect x="26" y="30" width="188" height="120" rx="8" fill="#183a22"/>
+  <rect x="36" y="40" width="168" height="100" fill="#2f7a42" opacity=".6"/>
+  <g stroke="#a8f0b0" stroke-width="3" opacity=".85"><path d="M48 56h110M48 70h84M48 84h120M48 98h60M48 112h96"/></g>
+  <rect class="glow" x="148" y="108" width="10" height="6" fill="#a8f0b0"/>
+  <path d="M24 280q8-64 96-70q88 6 96 70z" fill="#080c09"/>
+  <path d="M40 240q30-28 80-30q50 2 80 30" stroke="#5fc26c" stroke-width="2" fill="none" opacity=".55"/>
+  <ellipse cx="120" cy="178" rx="38" ry="44" fill="#070a08"/>
+  <path d="M80 172q40-62 80 0" stroke="#33443a" stroke-width="8" fill="none"/>
+  <path d="M84 162q36-50 72 0" stroke="#7fe08a" stroke-width="2" fill="none" opacity=".75"/>
+  <rect x="70" y="164" width="16" height="28" rx="6" fill="#33443a"/><rect x="154" y="164" width="16" height="28" rx="6" fill="#33443a"/>
+  <path d="M78 190q-8 22 18 26" stroke="#33443a" stroke-width="3" fill="none"/>` },
+
+{ g: 'g1', name: 'Вера Сташевская', role: 'инженер связи · сменщица',
+  look: 'Около тридцати пяти. Короткое каре с чёлкой, рабочий комбинезон с закатанными рукавами, гарнитура на шее, кружка всегда при ней. Чуть насмешливая полуулыбка.',
+  key: 'оранжевая нашивка станции на сером комбинезоне — единственное тёплое пятно наверху',
+  sw: ['#8fa6b2', '#3b2418', '#e8833a', '#1d3a4a'],
+  prompt: 'Soviet 1970s science fiction book illustration, flat gouache, limited palette. Portrait of a woman radio engineer, about 35, short dark bob with straight bangs, grey-blue work jumpsuit with rolled sleeves, orange station patch, headset hanging around her neck, holding a metal mug, wry half-smile. Cool steel-blue orbital station background.',
+  svg: `<rect width="240" height="280" fill="#1d3a4a"/><circle cx="120" cy="140" r="96" fill="#27506a"/>
+  <path d="M76 178q-8-86 44-88q52 2 44 88z" fill="#3b2418"/>
+  <path d="M28 280q6-62 92-68q86 6 92 68z" fill="#8fa6b2"/>
+  <path d="M98 214l22 34l22-34z" fill="#6f8794"/>
+  <rect x="152" y="238" width="24" height="12" fill="#e8833a"/>
+  <rect x="108" y="180" width="24" height="38" fill="${SKD}"/>
+  <ellipse cx="120" cy="150" rx="35" ry="43" fill="${SK}"/>
+  <path d="M84 132q4-36 36-36q32 0 36 36q-18-12-36-11q-18-1-36 11z" fill="#3b2418"/>
+  <path d="M98 138h16M126 138h16" stroke="#3b2418" stroke-width="3"/>
+  ${eyes(150)}
+  <path d="M120 152l-4 14h7" stroke="${SKD}" stroke-width="2.5" fill="none"/>
+  <path d="M108 178q12 5 24-3" stroke="#8a4a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M84 206q36 22 72 0" stroke="#2b2b2b" stroke-width="6" fill="none"/>
+  <circle cx="84" cy="206" r="10" fill="#3a3a3a"/><circle cx="156" cy="206" r="10" fill="#3a3a3a"/>
+  <rect x="186" y="232" width="26" height="30" rx="3" fill="#c9d4da"/><path d="M212 240q10 4 0 14" stroke="#c9d4da" stroke-width="4" fill="none"/>` },
+
+{ g: 'g1', name: 'Координатор Горн', role: 'Комиссия по наблюдению · Земля',
+  look: 'За шестьдесят. Седой ёжик, тяжёлые брови, глубокие складки у рта. Наглухо застёгнутый тёмный китель с высоким воротом. Его видят только на экране связи — с синевой и строками развёртки.',
+  key: 'всегда в рамке экрана и в синем монохроме: живого Горна игрок не видит',
+  sw: ['#0f2233', '#1b3a52', '#7fb0cc', '#c8d8e0'],
+  prompt: 'Soviet 1970s science fiction book illustration, flat gouache. Portrait of a stern elderly man, 60s, grey crew cut, heavy eyebrows, deep lines around the mouth, dark high-collared official tunic with a small orbit emblem, shown on a blue monochrome video screen with visible scanlines and a metal screen frame. Calm, fair, unyielding.',
+  svg: `<defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".28"/></pattern></defs>
+  <rect width="240" height="280" fill="#0c1a24"/>
+  <rect x="14" y="16" width="212" height="248" rx="10" fill="#2a3a44"/>
+  <rect x="24" y="26" width="192" height="228" fill="#183448"/>
+  <path d="M30 254q6-56 90-62q84 6 90 62z" fill="#0f2233"/>
+  <path d="M94 196h52v26h-52z" fill="#1b3a52"/>
+  <circle cx="160" cy="226" r="7" fill="none" stroke="#7fb0cc" stroke-width="2"/><ellipse cx="160" cy="226" rx="12" ry="4" fill="none" stroke="#7fb0cc" stroke-width="1.5"/>
+  <ellipse cx="120" cy="140" rx="38" ry="46" fill="#7fb0cc"/>
+  <path d="M84 116q2-26 36-26q34 0 36 26q-36-8-72 0z" fill="#c8d8e0"/>
+  <path d="M96 132h22M122 132h22" stroke="#21405a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M102 144h12M126 144h12" stroke="#21405a" stroke-width="3"/>
+  <path d="M120 146l-5 18h9" stroke="#4f7f9c" stroke-width="2.5" fill="none"/>
+  <path d="M106 176h28" stroke="#21405a" stroke-width="3"/>
+  <path d="M100 160q-2 14 4 22M140 160q2 14-4 22" stroke="#4f7f9c" stroke-width="2" fill="none"/>
+  <rect x="24" y="26" width="192" height="228" fill="url(#scan)"/>
+  <circle cx="204" cy="40" r="4" fill="#e04a3a"/>` },
+
+{ g: 'g1', name: '«Гоблин»', role: 'переводчик Комиссии · с акта I',
+  look: 'За пятьдесят, плотный. Лысый, седая короткая борода, круглые очки в тонкой оправе. Серебристый станционный комбинезон с нашивкой «ПЕРЕВОДЧИК» и красной звездой, массивные наушники, в руке настольный микрофон. Смотрит поверх очков — с прищуром и иронией.',
+  key: 'наушники и микрофон — он всегда «на линии»; серебро комбинезона, а не сталь станции',
+  sw: ['#b8bcc0', '#5a6066', '#cfd9a2', '#c8322a'],
+  prompt: 'Soviet 1970s science fiction book illustration, flat gouache, limited palette. Portrait of a stocky bald man in his 50s, short grey beard, round thin-rimmed glasses, large headphones, holding a vintage desk microphone, wearing a shiny silver space-station jumpsuit with a patch reading "ПЕРЕВОДЧИК" and a small red star. Behind him a station window with the planet and a screen reading "СИНХРОННЫЙ ПЕРЕВОД". Skeptical squint, dry humour, confident.',
+  svg: `<rect width="240" height="280" fill="#1e2418"/><circle cx="120" cy="140" r="96" fill="#2e3622"/>
+  <rect x="160" y="40" width="64" height="44" rx="4" fill="#26343c"/><path d="M168 54h40M168 64h30" stroke="#cfd9a2" stroke-width="3" opacity=".8"/>
+  <path d="M22 280q6-68 98-74q92 6 98 74z" fill="#b8bcc0"/>
+  <path d="M60 250q20-20 40-30M180 250q-20-20-40-30" stroke="#8a9096" stroke-width="3" fill="none"/>
+  <rect x="138" y="236" width="44" height="12" fill="#3a4046"/><path d="M144 242h32" stroke="#e8ecee" stroke-width="2"/>
+  <path d="M168 258l6 10l6-10z" fill="#c8322a"/>
+  <rect x="110" y="182" width="20" height="28" fill="${SKD}"/>
+  <ellipse cx="120" cy="148" rx="36" ry="44" fill="${SK}"/>
+  <path d="M86 156q-2 46 34 50q36-4 34-50q-8 18-34 18q-26 0-34-18z" fill="#b0aca4"/>
+  <path d="M106 180q14-6 28 0" stroke="#7a6a5a" stroke-width="3" fill="none"/>
+  <path d="M84 150q-2-62 36-64q38 2 36 64" stroke="#2a2e32" stroke-width="7" fill="none"/>
+  <rect x="74" y="136" width="16" height="30" rx="6" fill="#3a3e42"/><rect x="150" y="136" width="16" height="30" rx="6" fill="#3a3e42"/>
+  <path d="M98 132l14 2M128 134l14-2" stroke="#8a8478" stroke-width="3"/>
+  <circle cx="106" cy="146" r="10" fill="#e6f0f0" fill-opacity=".2" stroke="#4a4e52" stroke-width="2"/><circle cx="134" cy="146" r="10" fill="#e6f0f0" fill-opacity=".2" stroke="#4a4e52" stroke-width="2"/><path d="M116 146h8" stroke="#4a4e52" stroke-width="2"/>
+  <path d="M100 148h12M128 148h12" stroke="${LN}" stroke-width="2.5"/>
+  <path d="M120 150l-4 16h8" stroke="${SKD}" stroke-width="2.5" fill="none"/>
+  <rect x="56" y="214" width="20" height="34" rx="9" fill="#9aa0a6" stroke="#5a6066" stroke-width="2"/><path d="M58 224h16M58 232h16M58 240h16" stroke="#5a6066" stroke-width="1.5"/>
+  <path d="M66 248v18" stroke="#5a6066" stroke-width="5"/><ellipse cx="66" cy="252" rx="13" ry="10" fill="${SK}"/>` },
+
+{ g: 'g1', name: 'Кира Ланская', role: 'инспектор Комиссии · с акта III',
+  look: 'Около сорока. Светлые волосы в тугом узле, прямая спина, тёмно-серый мундир Комиссии без единой лишней складки. Говорит мягко, с вопросами — и всё записывает. Взгляд спокойный, оценивающий: смотрит не на нарушения, а на людей.',
+  key: 'тонкий блокнот в руке и сиреневый отсвет иллюминатора — её цвет в ленте',
+  sw: ['#2a2a36', '#e8d8b0', '#d9c8f0', '#6a5a8a'],
+  prompt: 'Soviet 1970s science fiction book illustration, flat gouache, cool lilac and graphite palette. Portrait of a composed woman inspector, about 40, light blond hair in a tight low bun, straight posture, dark grey high-collared official uniform with a small orbit emblem, holding a slim notebook and pen. Soft lilac light from a round station porthole behind her. Calm, polite, evaluating gaze; quiet hidden agenda.',
+  svg: `<rect width="240" height="280" fill="#1c1a28"/><circle cx="176" cy="96" r="58" fill="#3a3456"/><circle cx="176" cy="96" r="46" fill="#6a5a8a"/><circle cx="176" cy="96" r="46" fill="none" stroke="#9a9aaa" stroke-width="6"/>
+  <path d="M30 280q6-64 90-70q84 6 90 70z" fill="#2a2a36"/>
+  <path d="M100 210h40v18h-40z" fill="#22222c"/>
+  <circle cx="148" cy="234" r="5" fill="none" stroke="#d9c8f0" stroke-width="1.5"/><ellipse cx="148" cy="234" rx="9" ry="3" fill="none" stroke="#d9c8f0" stroke-width="1.2"/>
+  <rect x="110" y="182" width="20" height="30" fill="${SKD}"/>
+  <ellipse cx="120" cy="148" rx="31" ry="42" fill="${SK}"/>
+  <path d="M88 142q0-46 32-46q32 0 32 46q-6-28-32-30q-26 2-32 30z" fill="#e8d8b0"/>
+  <circle cx="148" cy="112" r="13" fill="#d8c89c"/>
+  <path d="M99 138q7-3 14 0M127 138q7-3 14 0" stroke="#8a7a5a" stroke-width="2.5" fill="none"/>
+  <path d="M100 148h12M128 148h12" stroke="${LN}" stroke-width="2.5"/><circle cx="106" cy="148" r="2.5" fill="${LN}"/><circle cx="134" cy="148" r="2.5" fill="${LN}"/>
+  <path d="M120 150l-3 14h6" stroke="${SKD}" stroke-width="2.5" fill="none"/>
+  <path d="M110 174q10 3 20 0" stroke="#9a5a5a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M152 140q14 4 18 -8" stroke="#d9c8f0" stroke-width="2" fill="none" opacity=".6"/>
+  <rect x="60" y="232" width="44" height="34" rx="2" fill="#e8e4ec" transform="rotate(-8 82 249)"/><path d="M66 242h30M66 250h26M66 258h22" stroke="#6a5a8a" stroke-width="1.5" transform="rotate(-8 82 249)"/>` },
+
+/* ---------- Наблюдатели ---------- */
+{ g: 'g2', name: '«Ткач» · Лев Корнеев', role: 'писарь королевского архива · столица',
+  look: 'Около сорока пяти, девять лет на планете. Худое длинное лицо, короткая бородка, одна бровь всегда чуть выше. Тёмная мантия писаря с охряной каймой, плоская шапочка, перо за ухом, пальцы в чернилах.',
+  key: 'коммуникатор спрятан в застёжке мантии',
+  sw: ['#1c1612', '#5a4220', '#c99a3a', '#6fe07a'],
+  prompt: 'Soviet 1970s science fiction book illustration, flat gouache, limited ochre and ink palette. Portrait of a gaunt man, about 45, short pointed beard, one eyebrow raised skeptically, dark medieval scribe robe with ochre trim, flat cylindrical scribe cap, quill tucked behind his ear, ink-stained fingers. A tiny green glowing clasp at his collar hides a communicator. Dry, observant, ironic.',
+  svg: `<rect width="240" height="280" fill="#3a2a12"/><circle cx="120" cy="140" r="96" fill="#4e3a1a"/>
+  <path d="M26 280q6-66 94-72q88 6 94 72z" fill="#1c1612"/>
+  <path d="M92 212l28 68l28-68" stroke="#c99a3a" stroke-width="6" fill="none"/>
+  ${comm(120, 222)}
+  <rect x="110" y="180" width="20" height="34" fill="${SKD}"/>
+  <ellipse cx="120" cy="146" rx="30" ry="46" fill="${SK}"/>
+  <path d="M100 172q20 34 40 0q-6 26-20 30q-14-4-20-30z" fill="#4a3a2a"/>
+  <rect x="86" y="88" width="68" height="28" rx="4" fill="#2a201a"/><rect x="86" y="110" width="68" height="6" fill="#c99a3a"/>
+  <path d="M100 136l14 2M126 132l14-4" stroke="#2a201a" stroke-width="3"/>
+  ${eyes(148)}
+  <path d="M120 148l-3 16h6" stroke="${SKD}" stroke-width="2.5" fill="none"/>
+  <path d="M112 176h16" stroke="#6a3a2a" stroke-width="3"/>
+  <path d="M148 128l46-62" stroke="#e8e0cc" stroke-width="3"/><path d="M194 66q-24 10-34 40q12-26 34-40z" fill="#e8e0cc"/>
+  <circle cx="60" cy="260" r="5" fill="#0d0a08"/><circle cx="70" cy="252" r="3" fill="#0d0a08"/>` },
+
+{ g: 'g2', name: '«Сокол» · Ия Мартынова', role: 'ученица лекарки · Верхний Лог',
+  look: 'Двадцать шесть. Тёмно-рыжий платок, из-под него — толстая коса через плечо, грубый шерстяной плащ. Большие серьёзные глаза. Часто изображается с зерном в ладонях: свет снизу, как от свечи.',
+  key: 'молочное зерно в руках и зелёный кулон-коммуникатор на шнурке',
+  sw: ['#8a3b22', '#5b4a36', '#f4efe2', '#ffc46b'],
+  prompt: 'Soviet 1970s science fiction book illustration, flat gouache, warm amber palette. Portrait of a young woman, 26, rust-red headscarf, thick braid over her shoulder, rough wool cloak, large serious eyes, holding a warm milky-white glowing stone in her cupped hands that lights her face from below. A small green pendant on a cord. Mountain village dusk, idealistic and anxious.',
+  svg: `<defs><radialGradient id="zr"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></radialGradient></defs>
+  <rect width="240" height="280" fill="#4a2a10"/><circle cx="120" cy="140" r="96" fill="#6a3c16"/>
+  <path d="M74 190q-10-100 46-100q56 0 46 100z" fill="#8a3b22"/>
+  <path d="M24 280q8-66 96-70q88 4 96 70z" fill="#5b4a36"/>
+  <g fill="#7a4a22"><ellipse cx="152" cy="214" rx="9" ry="11"/><ellipse cx="156" cy="234" rx="8" ry="10"/><ellipse cx="158" cy="252" rx="7" ry="9"/></g>
+  <rect x="110" y="182" width="20" height="30" fill="${SKD}"/>
+  <ellipse cx="120" cy="148" rx="31" ry="40" fill="${SK}"/>
+  <ellipse cx="120" cy="178" rx="20" ry="9" fill="#fbe6c8" opacity=".35"/>
+  <path d="M86 150q-2-50 34-52q36 2 34 52q-6-30-34-32q-28 2-34 32z" fill="#a24a2a"/>
+  <ellipse cx="106" cy="150" rx="6" ry="5" fill="${LN}"/><ellipse cx="134" cy="150" rx="6" ry="5" fill="${LN}"/>
+  <circle cx="108" cy="148" r="1.6" fill="#fff"/><circle cx="136" cy="148" r="1.6" fill="#fff"/>
+  <path d="M120 154l-3 12h6" stroke="${SKD}" stroke-width="2.5" fill="none"/>
+  <path d="M112 176q8 3 16 0" stroke="#8a4a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M112 196l8 18l8-18" stroke="#3a2a1a" stroke-width="1.5" fill="none"/>${comm(120, 216)}
+  <circle class="glow" cx="120" cy="256" r="40" fill="url(#zr)"/>
+  <path d="M86 270q10-24 34-22q24-2 34 22z" fill="${SK}"/>
+  <ellipse cx="120" cy="254" rx="16" ry="12" fill="#f4efe2"/>` },
+
+{ g: 'g2', name: '«Пахарь» · Тимофей Рудаков', role: 'караванщик · торговый город Сарна',
+  look: 'Около пятидесяти, широкий, обветренный. Густая борода, войлочная шляпа, овчинный тулуп с белым мехом на вороте. Добрые морщины у глаз. Давно сросся с легендой: у него здесь дом и люди.',
+  key: 'коммуникатор в пряжке перевязи на груди',
+  sw: ['#7a5a3a', '#e8dcc0', '#5a3a22', '#4a5026'],
+  prompt: 'Soviet 1970s science fiction book illustration, flat gouache, earthy olive palette. Portrait of a broad weathered man, about 50, thick brown beard, felt wide-brimmed hat, sheepskin coat with white fleece collar, leather chest strap with a brass buckle faintly glowing green. Kind wrinkles around the eyes, tired and warm. Medieval caravan town background.',
+  svg: `<rect width="240" height="280" fill="#2e3218"/><circle cx="120" cy="140" r="96" fill="#41471f"/>
+  <path d="M14 280q4-70 106-76q102 6 106 76z" fill="#7a5a3a"/>
+  <g fill="#e8dcc0"><circle cx="72" cy="214" r="14"/><circle cx="92" cy="206" r="14"/><circle cx="148" cy="206" r="14"/><circle cx="168" cy="214" r="14"/><circle cx="58" cy="228" r="12"/><circle cx="182" cy="228" r="12"/></g>
+  <path d="M60 280l110-74" stroke="#3a2614" stroke-width="12"/>
+  <rect x="104" y="236" width="20" height="16" rx="2" fill="#b0893a" transform="rotate(-34 114 244)"/>${comm(114, 244)}
+  <ellipse cx="120" cy="150" rx="40" ry="42" fill="#c98f62"/>
+  <path d="M80 152q-2 64 40 66q42-2 40-66q-10 22-40 22q-30 0-40-22z" fill="#5a3a22"/>
+  <path d="M104 182q16-8 32 0" stroke="#3a2414" stroke-width="5" fill="none"/>
+  <path d="M99 146q7 -4 14 0M127 146q7 -4 14 0" stroke="${LN}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="106" cy="150" r="2.6" fill="${LN}"/><circle cx="134" cy="150" r="2.6" fill="${LN}"/>
+  <path d="M90 150l-6-4M150 150l6-4M90 156l-6 2M150 156l6 2" stroke="#9a6a44" stroke-width="2"/>
+  <path d="M120 150l-5 16h10" stroke="#9a6a44" stroke-width="3" fill="none"/>
+  <ellipse cx="120" cy="116" rx="70" ry="12" fill="#3a2a1a"/><path d="M84 116q2-40 36-40q34 0 36 40z" fill="#4a3624"/>` },
+
+/* ---------- Тессера ---------- */
+{ g: 'g3', name: 'Ольм', role: 'аптекарь · Сарна',
+  look: 'Старик, худой и сутулый. Лысина с венчиком белых волос, очки на шнурке, фартук в пятнах от настоек. Видел коммуникатор Пахаря — и промолчал.',
+  key: 'очки с бликом и флакон с настойкой: человек знания в мире суеверий',
+  sw: ['#c8bca0', '#8a7a5a', '#b08a3a', '#3a8a8a'],
+  prompt: 'Soviet 1970s science fiction book illustration, flat gouache, muted teal palette. Portrait of a thin stooped old apothecary, bald with a fringe of white hair, small round spectacles on a cord catching the light, stained linen apron over a simple shirt, holding a small glass vial of blue-green tincture. Wise, quiet, slightly frightened.',
+  svg: `<rect width="240" height="280" fill="#1f3030"/><circle cx="120" cy="140" r="96" fill="#2a4242"/>
+  <path d="M40 280q6-60 80-66q74 6 80 66z" fill="#8a7a5a"/>
+  <path d="M78 280v-50q42-14 84 0v50z" fill="#c8bca0"/><path d="M90 230l-6-20M150 230l6-20" stroke="#c8bca0" stroke-width="6"/>
+  <circle cx="104" cy="256" r="6" fill="#a59878"/><circle cx="140" cy="248" r="4" fill="#a59878"/>
+  <rect x="112" y="184" width="16" height="30" fill="${SKD}"/>
+  <ellipse cx="120" cy="150" rx="32" ry="44" fill="${SK}"/>
+  <path d="M88 150q-4-28 8-34M152 150q4-28-8-34" stroke="#ece8e0" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M100 132h14M126 132h14" stroke="#ece8e0" stroke-width="3"/>
+  <circle cx="107" cy="146" r="11" fill="#cfe6e6" fill-opacity=".25" stroke="#b08a3a" stroke-width="2.5"/>
+  <circle cx="133" cy="146" r="11" fill="#cfe6e6" fill-opacity=".25" stroke="#b08a3a" stroke-width="2.5"/>
+  <path d="M118 146h4M96 146q-14 20-8 60" stroke="#b08a3a" stroke-width="1.5" fill="none"/>
+  <path d="M102 142l6-4" stroke="#fff" stroke-width="2"/>
+  <circle cx="107" cy="147" r="2.5" fill="${LN}"/><circle cx="133" cy="147" r="2.5" fill="${LN}"/>
+  <path d="M120 152l-4 16h8" stroke="${SKD}" stroke-width="2.5" fill="none"/>
+  <path d="M110 180q10-4 20 0" stroke="#7a4a3a" stroke-width="2.5" fill="none"/>
+  <path d="M100 168q-2 10 2 16M140 168q2 10-2 16M104 120h32" stroke="${SKD}" stroke-width="1.5" fill="none"/>
+  <rect x="178" y="214" width="16" height="34" rx="4" fill="#cfe6e6" fill-opacity=".35" stroke="#cfe6e6"/><rect x="179" y="228" width="14" height="19" rx="3" fill="#3a8a8a"/><rect x="181" y="208" width="10" height="7" fill="#7a5a3a"/>` },
+
+{ g: 'g3', name: 'Тира', role: 'мальчик, исцелённый зерном · Верхний Лог',
+  look: 'Лет девяти, очень худой, в рубахе с чужого плеча, вихры во все стороны. После исцеления стал тихим и подолгу стоит у края Купели. Когда смотрит туда, глаза отражают молочный свет — без зрачков.',
+  key: 'белые светящиеся глаза и свет Купели сбоку',
+  sw: ['#0f0f18', '#6a5a48', '#2a1d14', '#f4efe2'],
+  prompt: 'Soviet 1970s science fiction book illustration, flat gouache, dark night palette. Portrait of a thin village boy, about 9, messy dark hair, oversized rough tunic, standing still and looking to the side toward a soft milky-white glow at the edge of the frame; his eyes reflect the light and appear blank white. Eerie, calm, unsettling.',
+  svg: `<defs><radialGradient id="kp" cx="1" cy=".45" r=".8"><stop offset="0" stop-color="#f4efe2" stop-opacity=".9"/><stop offset=".5" stop-color="#9a9ab0" stop-opacity=".25"/><stop offset="1" stop-color="#0f0f18" stop-opacity="0"/></radialGradient></defs>
+  <rect width="240" height="280" fill="#0f0f18"/><rect width="240" height="280" fill="url(#kp)"/>
+  <path d="M50 280q4-54 70-58q66 4 70 58z" fill="#6a5a48"/>
+  <path d="M120 222q50 4 70 58h-20q-10-40-50-50z" fill="#c9c2b0" opacity=".5"/>
+  <path d="M102 222q18 18 36 0" stroke="#4a3e30" stroke-width="4" fill="none"/>
+  <rect x="112" y="192" width="16" height="32" fill="${SKD}"/>
+  <ellipse cx="120" cy="160" rx="29" ry="36" fill="${SK}"/>
+  <path d="M138 132q14 20 10 54q12-30 0-54z" fill="#f4efe2" opacity=".55"/>
+  <path d="M88 150q-6-38 22-42l-6-10l14 8l4-12l6 12l12-8l-2 12q22 6 16 42q-8-24-32-26q-26 2-34 24z" fill="#2a1d14"/>
+  <ellipse cx="108" cy="162" rx="6" ry="4.5" fill="#f4efe2"/><ellipse cx="134" cy="162" rx="6" ry="4.5" fill="#f4efe2"/>
+  <ellipse class="glow" cx="134" cy="162" rx="11" ry="8" fill="#fffbe8" opacity=".35"/>
+  <path d="M120 166l-3 12h6" stroke="${SKD}" stroke-width="2" fill="none"/>
+  <path d="M114 184h12" stroke="#8a5a4a" stroke-width="2.5"/>` },
+
+{ g: 'g3', name: 'Предстоятель Ассар', role: 'глава Ордена Нисхождения',
+  look: 'Высокий, сухой, немолодой. Белая остроконечная тиара с золотой каймой, белые одежды с золотыми полосами. Глубоко посаженные глаза, тонкие губы. Говорит тихо. Знак Ордена — круг с лучом, падающим в центр.',
+  key: 'зерно, вправленное в застёжку на груди: власть, взятая у Купели',
+  sw: ['#3a0d0d', '#e8e0d0', '#c9a23a', '#f4efe2'],
+  prompt: 'Soviet 1970s science fiction book illustration, flat gouache, deep red, white and gold palette. Portrait of a tall gaunt elderly high priest, tall pointed white mitre with gold trim, white robes with vertical gold bands, deep-set eyes, thin lips, a milky-white glowing stone set into a clasp on his chest. Behind him a large gold sigil: a circle with a single ray falling into its center. Cold, calm authority.',
+  svg: `<rect width="240" height="280" fill="#3a0d0d"/>
+  <circle cx="120" cy="120" r="92" fill="none" stroke="#c9a23a" stroke-width="5" opacity=".7"/><path d="M120 18v102" stroke="#c9a23a" stroke-width="5" opacity=".7"/><circle cx="120" cy="120" r="8" fill="#c9a23a" opacity=".7"/>
+  <path d="M30 280q6-66 90-72q84 6 90 72z" fill="#e8e0d0"/>
+  <path d="M96 210v70M144 210v70" stroke="#c9a23a" stroke-width="10"/>
+  <circle class="glow" cx="120" cy="236" r="16" fill="#fffbe8" opacity=".4"/>
+  <circle cx="120" cy="236" r="11" fill="#c9a23a"/><ellipse cx="120" cy="236" rx="7" ry="6" fill="#f4efe2"/>
+  <rect x="110" y="182" width="20" height="32" fill="${SKD}"/>
+  <ellipse cx="120" cy="152" rx="29" ry="44" fill="#d9a888"/>
+  <path d="M86 128l34-98l34 98q-34-10-68 0z" fill="#e8e0d0"/><path d="M86 128q34-10 68 0" stroke="#c9a23a" stroke-width="6" fill="none"/><path d="M120 34v88" stroke="#c9a23a" stroke-width="3"/>
+  <path d="M98 146q8-5 16 0M126 146q8-5 16 0" stroke="#5a2a1a" stroke-width="4" fill="none"/>
+  <path d="M102 154h10M128 154h10" stroke="${LN}" stroke-width="3"/>
+  <path d="M120 154l-3 20h6" stroke="#a87a60" stroke-width="2.5" fill="none"/>
+  <path d="M110 184h20" stroke="#6a2a20" stroke-width="2"/>
+  <path d="M100 164q-2 16 6 26M140 164q2 16-6 26" stroke="#a87a60" stroke-width="1.5" fill="none"/>` },
+
+{ g: 'g3', name: 'Король Эрван IV', role: 'король · столица · с акта II',
+  look: 'Чуть за сорок, но выглядит старше. Узкое умное лицо, тени под глазами, редеющие тёмные волосы под тяжёлой короной, которая ему великовата. Меховая мантия поверх простого тёмного камзола. Пальцы теребят перстень. Догадывается, что его писарь «не отсюда».',
+  key: 'корона не по размеру и рука, тянущаяся к перстню: власть, которую он уже отдаёт',
+  sw: ['#2a1420', '#7a2a3a', '#c9a23a', '#e8dcc8'],
+  prompt: 'Soviet 1970s science fiction book illustration, flat gouache, deep wine, gold and fur palette. Portrait of a thin intelligent medieval king in his early 40s who looks older, narrow face, dark circles under anxious eyes, thinning dark hair under a heavy gold crown slightly too big for him, ermine-trimmed mantle over a plain dark doublet, nervously turning a signet ring. Dim throne hall, one candle. Clever, weak, frightened.',
+  svg: `<rect width="240" height="280" fill="#2a1420"/><circle cx="120" cy="140" r="96" fill="#3e1c2c"/>
+  <circle class="glow" cx="40" cy="70" r="14" fill="#ffc46b" opacity=".35"/><rect x="37" y="72" width="6" height="26" fill="#e8dcc8"/><path d="M40 60q-5 8 0 12q5-4 0-12z" fill="#ffc46b"/>
+  <path d="M22 280q6-66 98-72q92 6 98 72z" fill="#7a2a3a"/>
+  <path d="M50 236q70-30 140 0l6 44h-152z" fill="#e8dcc8"/><g fill="#1a1010"><circle cx="72" cy="252" r="3"/><circle cx="104" cy="242" r="3"/><circle cx="136" cy="242" r="3"/><circle cx="168" cy="252" r="3"/><circle cx="88" cy="268" r="3"/><circle cx="152" cy="268" r="3"/></g>
+  <path d="M100 212l20 26l20-26z" fill="#1e1418"/>
+  <rect x="111" y="182" width="18" height="32" fill="${SKD}"/>
+  <ellipse cx="120" cy="150" rx="28" ry="42" fill="${SK}"/>
+  <path d="M92 140q-2-26 10-34M148 140q2-26-10-34" stroke="#3a2a24" stroke-width="6" fill="none"/>
+  <path d="M84 116l8-34l14 18l14-26l14 26l14-18l8 34z" fill="#c9a23a"/><rect x="82" y="110" width="76" height="12" rx="2" fill="#b08a2a"/><circle cx="120" cy="116" r="4" fill="#8a2a3a"/>
+  <path d="M100 136q7 3 14 0M126 136q7 3 14 0" stroke="#3a2a24" stroke-width="2.5" fill="none"/>
+  <path d="M100 148q6 6 12 0M128 148q6 6 12 0" stroke="${LN}" stroke-width="2.5" fill="none"/><circle cx="106" cy="148" r="2.4" fill="${LN}"/><circle cx="134" cy="148" r="2.4" fill="${LN}"/>
+  <path d="M100 156q6 3 12 0M128 156q6 3 12 0" stroke="#a87060" stroke-width="1.5" fill="none"/>
+  <path d="M120 150l-3 18h6" stroke="${SKD}" stroke-width="2.5" fill="none"/>
+  <path d="M110 180q10-4 20 0" stroke="#8a4a3a" stroke-width="2.5" fill="none"/>
+  <ellipse cx="176" cy="258" rx="14" ry="10" fill="${SK}"/><circle cx="182" cy="252" r="5" fill="#c9a23a"/><circle cx="182" cy="252" r="2.4" fill="#8a2a3a"/>` },
+];
+
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+C.forEach((c, i) => {
+  document.getElementById(c.g).insertAdjacentHTML('beforeend', `
+  <article class="card">
+    <svg viewBox="0 0 240 280" role="img" aria-label="${esc(c.name)}">${c.svg}</svg>
+    <div class="txt">
+      <h3 class="name">${esc(c.name)}</h3>
+      <p class="role">${esc(c.role)}</p>
+      <p>${esc(c.look)}</p>
+      <p><b>Деталь:</b> ${esc(c.key)}</p>
+      <div class="sw">${c.sw.map(s => `<i style="background:${s}" title="${s}"></i>`).join('')}</div>
+      <details><summary>Промпт для генератора</summary>
+        <div class="prompt" id="p${i}">${esc(c.prompt)}</div>
+        <button class="copy" data-p="p${i}">Копировать</button>
+      </details>
+    </div>
+  </article>`);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  navigator.clipboard.writeText(document.getElementById(b.dataset.p).textContent)
+    .then(() => { b.textContent = 'Скопировано'; setTimeout(() => b.textContent = 'Копировать', 1500); })
+    .catch(() => { b.textContent = 'Выделите текст вручную'; });
+});
+}
+</script>
+</body>
+</html>
