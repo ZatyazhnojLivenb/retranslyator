@@ -12,6 +12,7 @@ const sig = '\nНаблюдение продолжается. Кедр.';
 async function act2() {
   G.data.veraTrust = G.data.veraTrust || 0;
   await a2s1(); await a2s2();
+  await shift(2);
   await otboy('16:50');
   await a2s3(); await a2s4();
   await otboy('21:00');

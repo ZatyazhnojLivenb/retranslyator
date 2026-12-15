@@ -90,6 +90,7 @@ async function hypothesis(id, recs) {
 async function act4() {
   $('[data-tab=lex]').hidden = false; drawLex();
   await a4s1(); await a4s2();
+  await shift(4);
   await otboy('20:30');
   await a4s3(); await a4s4();
   await otboy('18:00');

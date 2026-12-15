@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <div class="crt">
@@ -35,6 +35,7 @@
       <div>пустых пакетов: <b id="pk-count">127</b></div>
       <div class="dim">последний: <span id="pk-ago">—</span></div>
     </div>
+    <div id="stat" class="stat" hidden></div>
     <div id="pos" class="pos" hidden></div>
     <div id="dev" class="dev" hidden></div>
   </aside>
@@ -45,6 +46,7 @@
       <button class="tab" data-tab="chron">ХРОНИКА <em id="chron-badge" hidden>•</em></button>
       <button class="tab" data-tab="arch">АРХИВ <em id="arch-badge" hidden>•</em></button>
       <button class="tab" data-tab="dos">ДОСЬЕ <em id="dos-badge" hidden>•</em></button>
+      <button class="tab" data-tab="reg" hidden>РЕГЛАМЕНТ <em id="reg-badge" hidden>•</em></button>
       <button class="tab" data-tab="lex" hidden>СЛОВАРЬ <em id="lex-badge" hidden>•</em></button>
     </nav>
     <section id="feed" class="pane on" aria-live="polite"></section>
@@ -57,6 +59,7 @@
       <h4 class="dgrp">Тессера · со слов наблюдателей</h4><div class="dgrid" id="dos-tes"></div>
     </section>
     <section id="lex" class="pane"><div class="pane-head">Словари · несущая Купели и язык Нисхождения</div><div id="lex-list"><p class="dim">Пусто.</p></div></section>
+    <section id="reg" class="pane"><div class="pane-head">Регламент оператора · Комиссия по наблюдению</div><div id="reg-list"><p class="dim">Пусто.</p></div></section>
     <div id="act" class="act idle"><canvas id="act-ava" class="ava act-ava" width="96" height="96" aria-hidden="true"></canvas><div id="act-in"></div></div>
   </main>
 
@@ -74,24 +77,27 @@
   <div id="ending" class="overlay" hidden></div>
 </div>
 <!-- Изображения персонажей: генерируются tools/avatar.py -->
-<script src="data/avatars/kedr.js"></script>
-<script src="data/avatars/vera.js"></script>
-<script src="data/avatars/gorn.js"></script>
-<script src="data/avatars/tkach.js"></script>
-<script src="data/avatars/sokol.js"></script>
-<script src="data/avatars/pakhar.js"></script>
-<script src="data/avatars/goblin.js"></script>
-<script src="data/avatars/olm.js"></script>
-<script src="data/avatars/tira.js"></script>
-<script src="data/avatars/assar.js"></script>
-<script src="js/engine.js"></script>
-<script src="js/story.js"></script>
-<script src="js/goblin.js"></script>
-<script src="js/act2.js"></script>
-<script src="js/act3.js"></script>
-<script src="js/act4.js"></script>
-<script src="js/act5.js"></script>
-<script src="js/act6.js"></script>
-<script src="js/offduty.js"></script>
+<script src="data/avatars/kedr.js?v=7"></script>
+<script src="data/avatars/vera.js?v=7"></script>
+<script src="data/avatars/gorn.js?v=7"></script>
+<script src="data/avatars/tkach.js?v=7"></script>
+<script src="data/avatars/sokol.js?v=7"></script>
+<script src="data/avatars/pakhar.js?v=7"></script>
+<script src="data/avatars/goblin.js?v=7"></script>
+<script src="data/avatars/olm.js?v=7"></script>
+<script src="data/avatars/tira.js?v=7"></script>
+<script src="data/avatars/assar.js?v=7"></script>
+<script src="js/engine.js?v=7"></script>
+<script src="js/story.js?v=7"></script>
+<script src="js/goblin.js?v=7"></script>
+<script src="js/act2.js?v=7"></script>
+<script src="js/act3.js?v=7"></script>
+<script src="js/act4.js?v=7"></script>
+<script src="js/act5.js?v=7"></script>
+<script src="js/act6.js?v=7"></script>
+<script src="js/offduty.js?v=7"></script>
+<script src="js/shift.js?v=7"></script>
+<script src="js/energy.js?v=7"></script>
+<script src="js/endings.js?v=7"></script>
 </body>
 </html>

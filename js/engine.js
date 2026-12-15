@@ -227,7 +227,8 @@ function choose(q, options, sub) {
     });
     act.appendChild(box);
     G.keyChoice = n => { if (options[n - 1]) done(options[n - 1]); };
-    function done(o) { G.keyChoice = null; act.textContent = ''; actBox.classList.add('idle'); Snd.beep(520, .05, .03); res(o); }
+    G.chooseDone = done;
+    function done(o) { G.keyChoice = null; G.chooseDone = null; act.textContent = ''; actBox.classList.add('idle'); Snd.beep(520, .05, .03); res(o); }
     const first = box.querySelector('button'); if (first) first.focus({ preventScroll: true });
     scroll();
   });
@@ -372,17 +373,20 @@ const ACT = {};
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const bar = n => `<span class="bar"><i style="width:${n * 10}%"></i></span>${n}`;
+class GameOver extends Error { constructor(id) { super('game over: ' + id); this.id = id; } }
 async function play(n) {
   G.act = n;
   feed.appendChild(node('div', 'act-title', `АКТ ${ROMAN[n]} · ${ACT[n].title.toUpperCase()}`)); scroll();
-  try { await ACT[n].run(); } catch (err) { console.error(err); sys('СБОЙ ПУЛЬТА: ' + err.message, 'bad'); return; }
+  try { await ACT[n].run(); } catch (err) { if (err instanceof GameOver) { endCard(n, true); return; } console.error(err); sys('СБОЙ ПУЛЬТА: ' + err.message, 'bad'); return; }
   endCard(n);
 }
-function endCard(n) {
-  const a = ACT[n], next = ACT[n + 1], e = $('#ending');
-  const rows = a.rows().concat(typeof lifeRows === 'function' ? lifeRows() : []);
-  e.innerHTML = `<div class="card"><div class="dim">Ретранслятор</div><h2>${a.endTitle ? a.endTitle() : `Конец акта ${ROMAN[n]}`}</h2>
-    ${a.note ? `<p class="dim">${a.note}</p>` : ''}
+function endCard(n, over) {
+  const a = ACT[n], e = $('#ending'), fin = over || n === 6, next = !fin && ACT[n + 1];
+  const rows = (over ? [['Финал наступил', 'в акте ' + ROMAN[n]]] : a.rows()).concat(lifeRows(), shiftRows(), fin ? fateRows() : []);
+  const title = fin ? 'Финал: ' + ENDINGS[G.data.ending || 'quarantine'] : `Конец акта ${ROMAN[n]}`;
+  const note = fin ? ENDING_NOTE[G.data.ending || 'quarantine'] : a.note;
+  e.innerHTML = `<div class="card"><div class="dim">Ретранслятор</div><h2>${title}</h2>
+    ${note ? `<p class="dim">${note}</p>` : ''}
     <ul class="sum">${rows.map(r => `<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('')}</ul>
     ${next ? `<button class="btn" id="next-act">Акт ${ROMAN[n + 1]} · ${next.title}</button>` : ''}
     <button class="btn ghost" id="again">Начать заново</button>
@@ -416,5 +420,7 @@ $('#start').addEventListener('click', () => {
   for (let k = 1; k < n; k++) if (ACT[k].preset) ACT[k].preset();
   if (Q.flags) Q.flags.split(',').forEach(k => { G.flags[k] = true; });
   for (const k in G.vars) if (Q['v_' + k] != null) G.vars[k] = +Q['v_' + k];
-  drawDev(); play(n);
+  if (Q.cites) G.data.cites = +Q.cites;
+  if (Q.energy) G.data.energy = +Q.energy;
+  drawDev(); drawStat(); play(n);
 });

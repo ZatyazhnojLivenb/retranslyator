@@ -17,6 +17,7 @@ dossierInit(CAST);
 
 async function act1() {
   await s1(); await s2(); await s3(); await s4();
+  await shift(1);
   await otboy('21:30');
   await s5(); await s6();
   countLies();

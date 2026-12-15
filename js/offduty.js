@@ -35,11 +35,11 @@ async function letterEp(i) {
   const L = LETTERS[i];
   const o = await choose(`Письмо ${L.to}`, L.lines.map(t => ({ label: '«' + t + '»', t })));
   G.data.letters = G.data.letters || [];
-  const sent = i === 2 || G.vars.trust >= 4;
+  const sent = i === 2 || (G.vars.trust >= 4 && (Q.noshift || G.data.homePaid));
   G.data.letters.push({ to: L.to, t: o.t, sent });
   await out(i === 2 ? 'АРХИВ' : 'ЗЕМЛЯ · личное', o.t);
   if (i === 2) archive('Личное · Кедр', o.t);
-  else await sys(sent ? 'Письмо ушло со служебным пакетом.' : 'Комиссия: личная переписка оператора задержана до проверки.', sent ? '' : 'warn');
+  else await sys(sent ? 'Письмо ушло со служебным пакетом.' : G.data.homePaid || Q.noshift ? 'Комиссия: личная переписка оператора задержана до проверки.' : 'Связь с домом на эту ночь не оплачена. Письмо ждёт в буфере.', sent ? '' : 'warn');
 }
 
 const OFF = {
@@ -204,6 +204,7 @@ const OFF = {
 async function otboy(time) {
   if (time) setClock(time);
   feed.appendChild(node('div', 'act-title otboy', `ОТБОЙ · сутки ${G.day} · ${G.clock}`)); scroll();
+  await budget();
   const d = G.data; d.off = d.off || {};
   const list = Object.entries(OFF).filter(([k, a]) => (!a.avail || a.avail()) && (d.off[k] || 0) < a.eps.length);
   const o = await choose('Свободное время. Одно дело до следующей вахты.',

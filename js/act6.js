@@ -57,6 +57,7 @@ async function relay(c) {
 async function act6() {
   const d = G.data, f = G.flags;
   if (f.ousted || G.vars.trust <= 2) { f.ousted = true; return ousted(); }
+  setClock('21:00', 10); await shift(6);
   d.pos = { earth: 0, kupel: 0, tes: -1 };
   if (d.side === 'gorn') d.pos.earth--;
   if (d.decryptTo === 'lanskaya') d.pos.earth++;
@@ -81,6 +82,7 @@ async function ousted() {
   await chat('Я принесла тебе чай. Ты же всё равно смотришь.');
   await sys('Оператор Кедр отстранён. Причина: —', 'bad');
   G.data.ending = 'ousted';
+  await printFates();
   await cont('Финал');
 }
 
@@ -288,11 +290,16 @@ async function phase3() {
 function ending() {
   const d = G.data, f = G.flags, v = G.vars, p = d.pos;
   if (f.ousted) return 'ousted';
+  if (v.mir <= 1) return 'ash';
   if (d.honest && !f.lanEdit && v.contact >= 6 && v.trust >= 5 && ['truth', 'autonomy'].includes(d.principle) && d.finalAddress === 'all' && d.signature === 'none') return 'relay';
   if (d.principle === 'truth' && v.contact >= 7 && p.earth >= 2) return 'contact';
   if (d.principle === 'autonomy' && v.mir >= 6 && p.tes >= 2 && d.finalAddress === 'tes') return 'open';
+  if ((d.doctrine || 0) >= 3 && d.side === 'lanskaya') return 'doctrine';
   if (d.side === 'lanskaya' && (f.drop || d.tkachSaved === 'shuttle') && v.lie >= 3) return 'secret';
   if (d.sokolFate === 'stay' && v.contact >= 8 && d.finalText.includes('Запишите меня.')) return 'gone';
+  if ((d.forged || 0) >= 4 && v.lie >= 4) return 'mute';
+  if (!Q.noshift && (d.shifts || []).length && !(d.cites || 0) && !(d.viol || 0) && v.mir <= 3) return 'model';
+  if (relOf('vera') >= 4 && !f.veraSick) return 'together';
   return 'quarantine';
 }
 
@@ -303,7 +310,8 @@ const ENDINGS = {
 
 async function epilogue(e) {
   const d = G.data;
-  if (e === 'relay') {
+  if (EXTRA_EPI[e]) await EXTRA_EPI[e]();
+  else if (e === 'relay') {
     for (const ch of ['earth', 'kupel', 'sokol', 'tkach', 'pakhar']) setCh(ch, 'white');
     await sys('Каналы объединены. Задержка: 0.', 'warn');
     await msg('earth', 'ЗЕМЛЯ — ВСЕМ.', 'Принято.');
@@ -328,7 +336,7 @@ async function epilogue(e) {
     await sys('11:41 · входящий сеанс · канал ТКАЧ');
     await out('ТКАЧ', 'Принято. Наблюдение продолжается. Кедр.');
     await chat('…Пульт отвечает сам.');
-  } else {
+  } else if (e === 'quarantine') {
     await sys('Комиссия: карантин Тессеры. Эвакуация персонала станции — 12:00.', 'bad');
     for (const ch of ['tkach', 'sokol', 'pakhar', 'earth', 'kupel']) setCh(ch, 'dead');
     for (let i = 0; i < 3; i++) { await sys('входящий пакет · отправитель: — · длина: 0 байт'); await sleep(1400); }
@@ -336,7 +344,8 @@ async function epilogue(e) {
   if (G.flags.pearSprout) await sys('В оранжерее станции растёт груша из Сарны.', 'warn');
   await gob({ relay: 'Вот это поворот. Ну, теперь мы все — один большой «Разведопрос».', contact: 'Первым им скажу я: «Я вас категорически приветствую». Это и есть правильный перевод.',
     open: 'Ну и правильно. Пусть сами. Мы своё уже напереводили.', secret: 'Помогать они будут. Капец. Видал я такую помощь — в учебниках.',
-    gone: 'Кедр?.. Ну ты даёшь. Свинью я тебе оставлю, на пульте.', quarantine: 'Ну что, Кедр. Капец. Пошли собирать чемоданы. Свинью не забудь.' }[e]);
+    gone: 'Кедр?.. Ну ты даёшь. Свинью я тебе оставлю, на пульте.', quarantine: 'Ну что, Кедр. Капец. Пошли собирать чемоданы. Свинью не забудь.', ...GOB_BYE }[e]);
+  await printFates();
 }
 
 function act6Rows() {

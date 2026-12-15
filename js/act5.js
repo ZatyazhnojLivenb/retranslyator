@@ -24,6 +24,7 @@ async function kupel(head, lines) {
 async function act5() {
   await a5s1(); await a5s2(); await a5s3();
   if (G.flags.ousted) return;
+  await shift(5);
   await otboy('21:00');
   await a5s4(); await a5s5(); await a5s6();
 }

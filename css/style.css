@@ -213,3 +213,22 @@ button{font:inherit;color:inherit}
 .lex-h{color:var(--dim);font-size:13px;margin:14px 0 4px}
 #channels li[hidden],.pos[hidden]{display:none}
 @media (max-width:760px){:root{--ava:64px}}
+/* смена и регламент */
+.act-title.shift{color:var(--sokol);font-size:14px;letter-spacing:4px}
+.shift-tm{color:var(--alien)}
+.pkt{border:1px solid var(--line);background:var(--bg2);margin:12px 0;padding:10px 14px;max-width:76ch}
+.pkt-h{color:var(--dim);font-size:13px;letter-spacing:2px;margin-bottom:6px}
+.pkt-f{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;font-size:14px}
+.pkt-f span{color:var(--dim)}.pkt-f b{color:var(--hi);font-weight:normal}
+.pkt-b{margin:8px 0 4px;white-space:pre-wrap;color:var(--ink)}
+.pkt-s{font-size:13px;color:var(--dim)}
+.pkt-st{margin-top:6px;color:var(--tkach);letter-spacing:2px;font-size:13px}
+.pkt-st.warn{color:var(--sokol)}.pkt-st.bad{color:var(--alien)}
+.reg-key{font-size:16px;margin:4px 0 8px}.reg-key b{color:var(--sokol);font-weight:normal;letter-spacing:2px}
+.reg-rules{margin:0;padding-left:22px}.reg-rules li{margin:4px 0}.reg-rules li.new{color:var(--hi)}
+.reg-rules li.new::after{content:' · новое';color:var(--sokol);font-size:12px}
+.reg-t{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;font-size:14px}
+.reg-t span{color:var(--dim)}.reg-t b{color:var(--hi);font-weight:normal}
+#reg p{margin:4px 0}
+.stat{font-size:13px;line-height:1.7;margin-top:8px}.stat b{color:var(--hi);font-weight:normal}.stat .warn{color:var(--alien)}
+.stat[hidden]{display:none}

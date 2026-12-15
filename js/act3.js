@@ -5,6 +5,7 @@ async function act3() {
   const d = G.data;
   d.hearing = 0; d.lanApp = d.lanApp || 0;
   await a3s1(); await a3s2(); await a3s3();
+  await shift(3);
   await otboy('22:40');
   await a3s4(); await a3s5();
   await otboy('19:00');
