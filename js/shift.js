@@ -200,7 +200,7 @@ async function shift(n) {
 
   const timed = !G.fast && !Q.notimer;
   let left = S.packets.length * 22, out = false, iv = null;
-  const draw = () => { tm.textContent = timed ? ` · осталось ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : ''; };
+  const draw = () => { tm.textContent = timed ? ` · осталось ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : ''; tm.classList.toggle('urgent', timed && left <= 15); };
   draw();
   if (timed) iv = setInterval(() => {
     left--; draw();

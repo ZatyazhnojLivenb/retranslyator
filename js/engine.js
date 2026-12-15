@@ -55,7 +55,7 @@ const clockTimer = setInterval(() => { G.min++; drawClock(); }, 9000);
 let pkCount = 127, pkLast = 0;
 G.pkMs = 41300;
 function pkTick() {
-  pkCount++; pkLast = Date.now(); $('#pk-count').textContent = pkCount; Snd.beep(140, .05, .02, 'sine');
+  pkCount++; pkLast = Date.now(); $('#pk-count').textContent = pkCount; if (window.FX) FX.spike(); Snd.beep(140, .05, .02, 'sine');
   G.pkTimer = setTimeout(pkTick, G.pkMs);
 }
 function startPackets() {

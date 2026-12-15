@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 <div class="crt">
@@ -35,9 +35,11 @@
       <div>пустых пакетов: <b id="pk-count">127</b></div>
       <div class="dim">последний: <span id="pk-ago">—</span></div>
     </div>
+    <canvas id="scope" class="scope" width="200" height="44" aria-hidden="true"></canvas>
     <div id="stat" class="stat" hidden></div>
     <div id="pos" class="pos" hidden></div>
     <div id="dev" class="dev" hidden></div>
+    <div class="globe-box"><canvas id="globe" class="globe" width="96" height="96" aria-hidden="true"></canvas><div class="dim">ТЕССЕРА · орбита 412 км</div></div>
   </aside>
 
   <main class="main">
@@ -77,27 +79,28 @@
   <div id="ending" class="overlay" hidden></div>
 </div>
 <!-- Изображения персонажей: генерируются tools/avatar.py -->
-<script src="data/avatars/kedr.js?v=7"></script>
-<script src="data/avatars/vera.js?v=7"></script>
-<script src="data/avatars/gorn.js?v=7"></script>
-<script src="data/avatars/tkach.js?v=7"></script>
-<script src="data/avatars/sokol.js?v=7"></script>
-<script src="data/avatars/pakhar.js?v=7"></script>
-<script src="data/avatars/goblin.js?v=7"></script>
-<script src="data/avatars/olm.js?v=7"></script>
-<script src="data/avatars/tira.js?v=7"></script>
-<script src="data/avatars/assar.js?v=7"></script>
-<script src="js/engine.js?v=7"></script>
-<script src="js/story.js?v=7"></script>
-<script src="js/goblin.js?v=7"></script>
-<script src="js/act2.js?v=7"></script>
-<script src="js/act3.js?v=7"></script>
-<script src="js/act4.js?v=7"></script>
-<script src="js/act5.js?v=7"></script>
-<script src="js/act6.js?v=7"></script>
-<script src="js/offduty.js?v=7"></script>
-<script src="js/shift.js?v=7"></script>
-<script src="js/energy.js?v=7"></script>
-<script src="js/endings.js?v=7"></script>
+<script src="data/avatars/kedr.js?v=9"></script>
+<script src="data/avatars/vera.js?v=9"></script>
+<script src="data/avatars/gorn.js?v=9"></script>
+<script src="data/avatars/tkach.js?v=9"></script>
+<script src="data/avatars/sokol.js?v=9"></script>
+<script src="data/avatars/pakhar.js?v=9"></script>
+<script src="data/avatars/goblin.js?v=9"></script>
+<script src="data/avatars/olm.js?v=9"></script>
+<script src="data/avatars/tira.js?v=9"></script>
+<script src="data/avatars/assar.js?v=9"></script>
+<script src="js/engine.js?v=9"></script>
+<script src="js/story.js?v=9"></script>
+<script src="js/goblin.js?v=9"></script>
+<script src="js/act2.js?v=9"></script>
+<script src="js/act3.js?v=9"></script>
+<script src="js/act4.js?v=9"></script>
+<script src="js/act5.js?v=9"></script>
+<script src="js/act6.js?v=9"></script>
+<script src="js/offduty.js?v=9"></script>
+<script src="js/shift.js?v=9"></script>
+<script src="js/energy.js?v=9"></script>
+<script src="js/endings.js?v=9"></script>
+<script src="js/fx.js?v=9"></script>
 </body>
 </html>

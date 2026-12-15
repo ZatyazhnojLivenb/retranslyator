@@ -232,3 +232,62 @@ button{font:inherit;color:inherit}
 #reg p{margin:4px 0}
 .stat{font-size:13px;line-height:1.7;margin-top:8px}.stat b{color:var(--hi);font-weight:normal}.stat .warn{color:var(--alien)}
 .stat[hidden]{display:none}
+/* ---------- анимации терминала (js/fx.js) ---------- */
+.scope{display:block;width:100%;max-width:200px;height:44px;margin:8px 0 2px;border:1px solid var(--line);background:#050b07;image-rendering:pixelated}
+.globe-box{margin-top:auto;padding-top:14px;text-align:center;font-size:12px}
+.globe{display:block;width:144px;height:144px;margin:0 auto 4px;image-rendering:pixelated;filter:drop-shadow(0 0 6px rgba(120,255,140,.25))}
+@media (min-width:761px){.side{display:flex;flex-direction:column}.side>*{flex:none}}
+.tear{position:absolute;left:0;right:0;z-index:22;pointer-events:none;mix-blend-mode:screen;
+  background:repeating-linear-gradient(90deg,rgba(168,245,174,.0) 0 3px,rgba(168,245,174,.35) 3px 4px,rgba(233,255,233,.12) 4px 9px);
+  animation:tear .55s steps(6) both}
+@keyframes tear{0%{opacity:0;transform:translateX(-30px) scaleY(.4)}20%{opacity:1}50%{transform:translateX(18px) scaleY(1.4)}80%{opacity:.8;transform:translateX(-6px)}100%{opacity:0;transform:translateX(0)}}
+.flash{position:absolute;inset:0;z-index:25;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,90,70,.0),rgba(255,70,50,.28));animation:flash .5s ease-out both}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+.crt.jolt{animation:shake .08s 3}
+.shift-tm.urgent{animation:blink .5s steps(1) infinite;text-shadow:0 0 8px var(--alien)}
+.boot-log{font-size:13px;color:var(--dim);margin:6px 0 18px;letter-spacing:1px}
+.boot-log div{animation:bootIn .01s both}
+.boot-log div:last-child{color:var(--hi);margin-top:4px;letter-spacing:4px}
+@keyframes bootIn{from{visibility:hidden}to{visibility:visible}}
+@media (prefers-reduced-motion:no-preference){
+  /* включение кинескопа */
+  .crt.boot{animation:boot 1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes boot{0%{transform:scale(1,.004);filter:brightness(6)}35%{transform:scale(1,.004);filter:brightness(6)}60%{transform:scale(1,1.04);filter:brightness(2)}100%{transform:none;filter:none}}
+  /* бегущая полоса развёртки */
+  .main::after{content:"";position:absolute;left:0;right:0;height:120px;top:-120px;pointer-events:none;z-index:19;
+    background:linear-gradient(transparent,rgba(160,255,170,.035) 45%,rgba(160,255,170,.06) 50%,transparent);animation:roll 9s linear infinite}
+  @keyframes roll{to{transform:translateY(calc(100vh + 120px))}}
+  /* сообщения: появление и световой импульс по краю */
+  .msg,.chat,.out{animation:msgIn .35s ease-out both}
+  @keyframes msgIn{from{opacity:0;transform:translateX(-10px)}}
+  .msg{position:relative}
+  .msg::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:28px;background:#e9ffe9;box-shadow:0 0 10px currentColor,0 0 4px #fff;animation:pulseDown 1s ease-in both;pointer-events:none}
+  @keyframes pulseDown{from{top:0;opacity:1}to{top:calc(100% - 28px);opacity:0}}
+  .sys{animation:sysIn .25s ease-out both}
+  @keyframes sysIn{from{opacity:0;letter-spacing:2px}}
+  /* карточка пакета печатается сверху вниз, печать — со стуком */
+  .pkt{animation:pktIn .45s steps(9) both}
+  @keyframes pktIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+  .pkt-st{display:inline-block;border:1px solid currentColor;padding:2px 10px;animation:stamp .32s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-8deg)}to{opacity:1;transform:rotate(-2deg)}}
+  /* варианты на пульте — по очереди */
+  .opts .btn{animation:btnIn .22s ease-out both}
+  .opts .btn:nth-child(2){animation-delay:.05s}.opts .btn:nth-child(3){animation-delay:.1s}.opts .btn:nth-child(4){animation-delay:.15s}
+  .opts .btn:nth-child(5){animation-delay:.2s}.opts .btn:nth-child(6){animation-delay:.25s}.opts .btn:nth-child(n+7){animation-delay:.3s}
+  @keyframes btnIn{from{opacity:0;transform:translateY(6px)}}
+  .btn:hover,.btn:focus-visible{box-shadow:0 0 0 1px var(--tkach),0 0 14px rgba(120,255,140,.25)}
+  /* приём на канале: кольцо от индикатора */
+  #channels li.rx i{animation:ring 1.1s ease-out}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(168,245,174,.9)}100%{box-shadow:0 0 0 14px rgba(168,245,174,0)}}
+  #channels li.rx{animation:liRx 1.1s ease-out}
+  @keyframes liRx{0%{background:rgba(120,255,140,.18)}100%{background:transparent}}
+  /* итоговая карточка: развёртка и строки по очереди */
+  .overlay:not([hidden]) .card{animation:cardIn .6s steps(12) both}
+  @keyframes cardIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+  #ending .sum li{animation:btnIn .3s ease-out both;animation-delay:calc(.45s + var(--i,0) * 45ms)}
+  /* финальное сообщение светится */
+  .final{animation:finalGlow 2.4s ease-out both}
+  @keyframes finalGlow{0%{text-shadow:0 0 24px #fff;filter:brightness(2)}100%{filter:none}}
+}
+@media (max-width:760px){.scope,.globe-box{display:none}}
+.main{position:relative;overflow:hidden}
